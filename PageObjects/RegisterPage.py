@@ -16,15 +16,18 @@ class RegisterPage(BrowserUtil):
         self.username_input=(By.ID, 'username-2')
         self.password_input=(By.ID, 'pwd')
         self.register_button=(By.ID, 'btnUserNext')
+        self.waitLoc=(By.XPATH, "//h2[@class='main-head-center-2 register-center-head']")
 
 
     def register(self,email,username,password):
         self.driver.get('https://bravoregister.arise.com')
         print(self.title_for_util())
-        wait = WebDriverWait(self.driver, 20)
-        wait.until(expected_conditions.visibility_of_element_located(
-            (By.XPATH, "//h2[@class='main-head-center-2 register-center-head']")))
-        RegMsg = self.driver.find_element(By.XPATH, "//h2[@class='main-head-center-2 register-center-head']").text
+
+        self.waitUtil(self.waitLoc)
+        # wait = WebDriverWait(self.driver, 20)
+        # wait.until(expected_conditions.visibility_of_element_located(
+        #     (By.XPATH, "//h2[@class='main-head-center-2 register-center-head']")))
+        RegMsg = self.driver.find_element(*self.waitLoc).text
         assert 'Register' in RegMsg
 
         #when added * in *self.email_input , it gives as tuple or else it would give it as a single parameter

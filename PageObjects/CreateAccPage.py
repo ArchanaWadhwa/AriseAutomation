@@ -3,10 +3,13 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
+from PageObjects.BasicDetailsPage import BasicDetailsPage
+from Utils.UtilDemo import BrowserUtil
 
-class CreateAccountPage:
+class CreateAccountPage(BrowserUtil):
 
     def __init__(self,driver):
+        super().__init__(driver)
         self.driver=driver
         self.CreateAccMsg=(By.XPATH, '//*[@id="grid"]/div/div[5]/div/div/div[1]/h2')
         self.AgreementMsg=(By.CLASS_NAME, 'PIIAgreement-div')
@@ -20,15 +23,17 @@ class CreateAccountPage:
         self.createAccButton=(By.ID, 'btnCreateAccountNext')
 
     def createAcc(self,country_name):
-        wait=WebDriverWait(self.driver,20)
-        createAccMsg = wait.until(expected_conditions.visibility_of_element_located((self.CreateAccMsg))).text
+        # wait=WebDriverWait(self.driver,20)
+        createAccMsg=self.waitUtil(self.CreateAccMsg).text
+       # createAccMsg = wait.until(expected_conditions.visibility_of_element_located((self.CreateAccMsg))).text
         print(createAccMsg)
         assert 'before you get started' in createAccMsg
         country = self.driver.find_element(*self.country_check).text
         country1 = country.strip()
         print(country1)
         assert country1 == country_name
-        wait.until(expected_conditions.visibility_of_element_located(self.AgreementMsg))
+        self.waitUtil(self.AgreementMsg)
+        #wait.until(expected_conditions.visibility_of_element_located(self.AgreementMsg))
         # Select CheckBox
         self.driver.find_element(*self.agreement1).click()
         self.driver.find_element(*self.agreement2).click()
@@ -38,7 +43,9 @@ class CreateAccountPage:
         self.driver.find_element(*self.agreement5).click()
         # Scroll
         self.driver.execute_script('window.scrollBy(0,700)')
-        wait.until(expected_conditions.visibility_of_element_located(self.CreateButtonMsg))
+        self.waitUtil(self.CreateButtonMsg)
+        # wait.until(expected_conditions.visibility_of_element_located(self.CreateButtonMsg))
         # click on create account
         self.driver.find_element(*self.createAccButton).click()
+
 

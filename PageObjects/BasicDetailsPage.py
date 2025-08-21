@@ -23,9 +23,8 @@ class BasicDetailsPage(BrowserUtil):
 
 
     def enterBasicInfo(self,firstname,lastname,dob):
-        wait=WebDriverWait(self.driver,20)
-        success = wait.until(expected_conditions.visibility_of_element_located(
-            self.visiblityOfPage)).text
+
+        success = self.waitUtil(self.visiblityOfPage).text
         assert 'Tell us about yourself' == success
         title=self.title_for_util()
         print(title)
@@ -34,7 +33,7 @@ class BasicDetailsPage(BrowserUtil):
         self.driver.find_element(*self.lastname_input).send_keys(lastname)
         self.driver.find_element(*self.DOB_input).send_keys(dob)
         self.driver.find_element(*self.language_input).send_keys('eng')
-        wait.until(expected_conditions.visibility_of_element_located(self.language_Dropdown))
+        self.waitUtil(self.language_Dropdown)
         list = self.driver.find_elements(*self.language_Dropdown)
         print(len(list))
         for i in list:
@@ -48,4 +47,4 @@ class BasicDetailsPage(BrowserUtil):
         self.driver.find_element(*self.Next_Button).click()
 
         # inside Contact details page
-        ContactDetail = wait.until(expected_conditions.visibility_of_element_located(self.ContactDetailsNextButton))
+        ContactDetail = self.waitUtil(self.ContactDetailsNextButton)
